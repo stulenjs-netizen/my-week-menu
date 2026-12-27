@@ -1,0 +1,130 @@
+/* Eén stijlblad voor de ondersteunings- en de privacypagina. Kleuren van de app:
+   salie-groen accent, matte pagina, licht en donker. */
+:root {
+  --pagina: #e8f0e8;
+  --kaart: #ffffff;
+  --rand: rgba(0, 0, 0, 0.10);
+  --tekst: #16201a;
+  --zacht: #5b665f;
+  --accent: #3a7a5b;
+  --accent-zacht: rgba(58, 122, 91, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pagina: #101a14;
+    --kaart: #1a271f;
+    --rand: rgba(255, 255, 255, 0.12);
+    --tekst: #eef3ef;
+    --zacht: #a3b0a8;
+    --accent: #8cc6a4;
+    --accent-zacht: rgba(140, 198, 164, 0.16);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--tekst);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.tegel {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  background: linear-gradient(#8cc6a4, #2b5a41);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+header .naam { font-weight: 700; font-size: 20px; line-height: 1.2; }
+header .onder { color: var(--zacht); font-size: 15px; }
+
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 10px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+.inleiding { font-size: 19px; }
+.datum { color: var(--zacht); font-size: 15px; margin-bottom: 22px; }
+
+a { color: var(--accent); }
+
+.kaart {
+  background: var(--kaart);
+  border: 1px solid var(--rand);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 0 0 14px;
+}
+
+.kaart > :last-child { margin-bottom: 0; }
+
+.kort {
+  background: var(--accent-zacht);
+  border-color: transparent;
+}
+
+/* De redenen onder de opening: op de telefoon onder elkaar, breder twee naast elkaar. */
+.redenen {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+.redenen .kaart { margin: 0; }
+.redenen strong { display: block; margin-bottom: 2px; }
+
+@media (min-width: 600px) {
+  .redenen { grid-template-columns: 1fr 1fr; }
+}
+
+details.kaart { padding: 0; }
+details summary {
+  cursor: pointer;
+  padding: 16px 20px;
+  font-weight: 600;
+  list-style-position: outside;
+  margin-left: 20px;
+  padding-left: 4px;
+}
+details .antwoord { padding: 0 20px 18px; }
+details .antwoord > :last-child { margin-bottom: 0; }
+
+footer {
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rand);
+  color: var(--zacht);
+  font-size: 15px;
+}
+
+/* Nog in te vullen vóór de pagina online gaat. */
+.invullen {
+  background: #ffe08a;
+  color: #3b2f00;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
